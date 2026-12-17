@@ -1,7 +1,11 @@
 import { spawnSync } from 'node:child_process';
-import { isolatedSupabaseEnvironment } from './isolated-supabase-env.mjs';
+import {
+  ensureLocalAppUserPassword,
+  isolatedSupabaseEnvironment,
+} from './isolated-supabase-env.mjs';
 // No .env, linked project, db push, reset, or cleanup operations are used here.
 const { env } = isolatedSupabaseEnvironment();
+await ensureLocalAppUserPassword(env);
 console.log(
   'Running real-auth E2E against isolated API 127.0.0.1:55321 and DB 127.0.0.1:55322 as app_user. Cleanup disabled.',
 );

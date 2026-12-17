@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import pg from 'pg';
 
 export function isolatedSupabaseEnvironment() {
   const workdir = process.env.LERI_SUPABASE_TEST_WORKDIR;
@@ -52,4 +53,28 @@ export function isolatedSupabaseEnvironment() {
       REQUIRE_VERIFICATION: 'false',
     },
   };
+}
+
+// The app_user migration creates the role without a password (see its
+// header), and isolated stacks are built with `supabase migration up`, which
+// never runs seed.sql. Give app_user the well-known local password only if it
+// cannot already log in with it, so stacks that already work are not written to.
+export async function ensureLocalAppUserPassword(env) {
+  const probe = new pg.Client({ connectionString: env.DATABASE_URL });
+  try {
+    await probe.connect();
+    return;
+  } catch (error) {
+    if (error?.code !== '28P01') throw error; // only "password authentication failed"
+  } finally {
+    await probe.end().catch(() => {});
+  }
+  const admin = new pg.Client({ connectionString: env.E2E_ADMIN_DATABASE_URL });
+  await admin.connect();
+  try {
+    await admin.query("ALTER ROLE app_user WITH PASSWORD 'app_user_local_dev'");
+    console.log('Set the local app_user password on the isolated stack.');
+  } finally {
+    await admin.end();
+  }
 }
