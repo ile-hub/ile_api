@@ -23,7 +23,7 @@ services:
       - key: REQUIRE_VERIFICATION
         value: "false"
       # Supavisor pooler, session mode, as app_user (never postgres):
-      # postgresql://app_user.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require
+      # postgresql://app_user.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require&sslrootcert=./certs/supabase-ca.crt
       - key: DATABASE_URL
         sync: false
       # https://<project-ref>.supabase.co
