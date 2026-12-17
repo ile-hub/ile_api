@@ -1,5 +1,5 @@
 import { INestApplication } from '@nestjs/common';
-import type { Property, PropertyFeedResponse } from '@yourorg/ile-shared-types';
+import type { Property, PropertyFeedResponse } from '@ile-hub/shared-types';
 import { App } from 'supertest/types';
 import {
   api,

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { AsyncLocalStorage } from 'node:async_hooks';
-import type { UserRole } from '@yourorg/ile-shared-types';
+import type { UserRole } from '@ile-hub/shared-types';
 import { PoolClient } from 'pg';
 
 export interface RequestContext {

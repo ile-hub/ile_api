@@ -1,1 +1,2 @@
 ./scripts/check-migration-schema-coupling.sh
+npm run --silent check:lockfile

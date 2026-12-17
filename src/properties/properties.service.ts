@@ -27,7 +27,7 @@ import type {
   Property,
   PropertyRule,
   PropertyStatus,
-} from '@yourorg/ile-shared-types';
+} from '@ile-hub/shared-types';
 import { RequestContextService } from '../common/request-context.service';
 import { CreatePropertyDto, UpdatePropertyDto } from './dto/property.dto';
 

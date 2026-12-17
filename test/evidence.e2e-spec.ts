@@ -1,5 +1,5 @@
 import { INestApplication } from '@nestjs/common';
-import type { EvidenceItem } from '@yourorg/ile-shared-types';
+import type { EvidenceItem } from '@ile-hub/shared-types';
 import { App } from 'supertest/types';
 import { api, AppUserDb, createApp, createUser, TestUser } from './helpers';
 

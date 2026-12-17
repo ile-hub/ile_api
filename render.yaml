@@ -1,0 +1,36 @@
+# Render Blueprint for the Ilé API. See docs/DEPLOY.md before using it.
+#
+# Env vars: only the ones src/ actually reads at runtime. Deliberately absent:
+#   PORT                       set by Render itself; main.ts reads it
+#   SUPABASE_SERVICE_ROLE_KEY  never read by the API; only tests/scripts use it
+#   SUPABASE_JWT_SECRET        never read; JWTs are verified via SUPABASE_URL's JWKS
+#   E2E_*, LERI_*              test and local-demo-only; demo preview stays off
+#                              while LERI_DEMO_PREVIEW is unset
+services:
+  - type: web
+    name: ile-api
+    runtime: node
+    plan: free # sleeps after ~15 min idle; use starter for a live demo
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: REQUIRE_VERIFICATION
+        value: "false"
+      # Supavisor pooler, session mode, as app_user (never postgres):
+      # postgresql://app_user.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require
+      - key: DATABASE_URL
+        sync: false
+      # https://<project-ref>.supabase.co
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      # Comma-separated frontend origins, e.g. https://app.example.com
+      - key: CORS_ORIGINS
+        sync: false

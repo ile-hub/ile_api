@@ -18,7 +18,7 @@ import {
   FILE_LIMIT,
   type UploadedAsset,
 } from '../common/private-storage.service';
-import type { EvidenceItem } from '@yourorg/ile-shared-types';
+import type { EvidenceItem } from '@ile-hub/shared-types';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RlsTransactionInterceptor } from '../common/rls-transaction.interceptor';
 import {

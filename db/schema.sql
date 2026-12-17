@@ -1060,16 +1060,16 @@ CREATE POLICY renter_sees_own_financial_verification ON financial_verifications
 -- covers tables added by later migrations, but only for tables created
 -- AFTER that statement runs, not retroactively.
 --
--- Password intentionally omitted here — this file is a structural
--- reference, not a credential store. See the app_user migration for the
--- actual (well-known, local-dev-only) value; a real environment's
--- app_user password must never be the same one used locally.
+-- Created with no password, here and in the migration: a migration runs
+-- against every environment, so a password in it would also be the hosted
+-- one. Locally supabase/seed.sql sets the well-known dev password on
+-- `supabase db reset`; a hosted project's password is set by hand (see
+-- docs/DEPLOY.md) and must never be the same one used locally.
 DO $$
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'app_user') THEN
         CREATE ROLE app_user
             LOGIN
-            PASSWORD '<set per-environment, see migration>'
             NOSUPERUSER
             NOBYPASSRLS
             NOCREATEDB

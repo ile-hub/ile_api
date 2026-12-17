@@ -1,5 +1,5 @@
 import { Controller, Get, UseGuards, UseInterceptors } from '@nestjs/common';
-import type { MeResponse } from '@yourorg/ile-shared-types';
+import type { MeResponse } from '@ile-hub/shared-types';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RlsTransactionInterceptor } from '../common/rls-transaction.interceptor';
 import { MeService } from './me.service';

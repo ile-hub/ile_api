@@ -9,7 +9,7 @@ import type {
   EvidenceItem,
   EvidenceStatus,
   TrustPillar,
-} from '@yourorg/ile-shared-types';
+} from '@ile-hub/shared-types';
 import { randomUUID } from 'node:crypto';
 import {
   PrivateStorageService,

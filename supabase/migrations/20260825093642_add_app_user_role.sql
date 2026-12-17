@@ -9,12 +9,19 @@
 -- owner of any table it queries — so RLS applies to it with no extra
 -- FORCE ROW LEVEL SECURITY needed (FORCE only matters for the table
 -- owner; app_user isn't the owner of anything here).
+--
+-- No password here on purpose: migrations run against every environment,
+-- so any password written in this file would be the hosted one too. The
+-- role is created LOGIN with no password (it cannot log in until one is
+-- set). Locally, supabase/seed.sql sets the well-known dev password on
+-- `supabase db reset`; isolated test stacks get it from
+-- scripts/isolated-supabase-env.mjs; a hosted project's password is set
+-- by hand (see docs/DEPLOY.md) and never committed.
 DO $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'app_user') THEN
     CREATE ROLE app_user
       LOGIN
-      PASSWORD 'app_user_local_dev'
       NOSUPERUSER
       NOBYPASSRLS
       NOCREATEDB

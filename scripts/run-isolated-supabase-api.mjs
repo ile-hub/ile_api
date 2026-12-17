@@ -1,9 +1,13 @@
 import { spawn } from 'node:child_process';
 import { networkInterfaces } from 'node:os';
-import { isolatedSupabaseEnvironment } from './isolated-supabase-env.mjs';
+import {
+  ensureLocalAppUserPassword,
+  isolatedSupabaseEnvironment,
+} from './isolated-supabase-env.mjs';
 
 // Only inspect the already running disposable stack; never migrate or reset it.
 const { env } = isolatedSupabaseEnvironment();
+await ensureLocalAppUserPassword(env);
 const hosts = ['localhost', '127.0.0.1', '[::1]'];
 for (const addresses of Object.values(networkInterfaces())) {
   for (const address of addresses ?? []) {

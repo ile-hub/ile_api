@@ -1,7 +1,7 @@
 import type {
   ExpressInterestRequest,
   TenancyInterestStatus,
-} from '@yourorg/ile-shared-types';
+} from '@ile-hub/shared-types';
 import { IsIn, IsOptional, IsUUID } from 'class-validator';
 
 export class ExpressInterestDto implements ExpressInterestRequest {
