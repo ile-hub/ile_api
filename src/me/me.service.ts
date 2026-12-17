@@ -4,7 +4,7 @@ import type {
   MeResponse,
   RenterProfileSummary,
   UserRole,
-} from '@yourorg/ile-shared-types';
+} from '@ile-hub/shared-types';
 import { RequestContextService } from '../common/request-context.service';
 
 interface MeRow {

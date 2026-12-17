@@ -1,4 +1,4 @@
-import type { TrustPillar } from '@yourorg/ile-shared-types';
+import type { TrustPillar } from '@ile-hub/shared-types';
 import {
   IsIn,
   IsNotEmpty,

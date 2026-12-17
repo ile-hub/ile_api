@@ -7,7 +7,7 @@ Built and covered by e2e tests (`npm run test:e2e`, against local Supabase):
 
 **Conventions for built endpoints:** all require `Authorization: Bearer <Supabase
 access token>`. Request/response bodies are camelCase and typed in
-`@yourorg/ile-shared-types`. Unknown body fields are rejected (400). `:id` /
+`@ile-hub/shared-types`. Unknown body fields are rejected (400). `:id` /
 `:propertyId` must be UUIDs (400 otherwise). Anything the caller can't see is a
 plain 404 — "doesn't exist" and "not yours" are deliberately indistinguishable.
 Named actions (`/publish`, `/archive`, `/decline`, `/withdraw`) return 200;

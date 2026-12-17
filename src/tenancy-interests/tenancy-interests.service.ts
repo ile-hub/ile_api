@@ -10,7 +10,7 @@ import type {
   TenancyInterest,
   TenancyInterestPropertySummary,
   TenancyInterestStatus,
-} from '@yourorg/ile-shared-types';
+} from '@ile-hub/shared-types';
 import { DatabaseError } from 'pg';
 import { RequestContextService } from '../common/request-context.service';
 import type { ListableStatus } from './dto/tenancy-interest.dto';

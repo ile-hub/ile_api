@@ -3,7 +3,7 @@ import {
   type CreatePropertyRequest,
   type PropertyRule,
   type UpdatePropertyRequest,
-} from '@yourorg/ile-shared-types';
+} from '@ile-hub/shared-types';
 import { Type } from 'class-transformer';
 import {
   ArrayUnique,

@@ -25,6 +25,7 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "db:migration:new": "supabase migration new",
+    "check:lockfile": "node scripts/check-lockfile.mjs",
     "prepare": "husky"
   },
   "dependencies": {
@@ -32,7 +33,7 @@
     "@nestjs/config": "^4.0.4",
     "@nestjs/core": "^11.0.1",
     "@nestjs/platform-express": "^11.0.1",
-    "@yourorg/ile-shared-types": "github:ile-hub/ile_shared_types",
+    "@ile-hub/shared-types": "git+https://github.com/ile-hub/ile_shared_types.git#v0.1.0",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "jsonwebtoken": "^9.0.3",

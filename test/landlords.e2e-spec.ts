@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import type {
   LandlordPublicProfile,
   Property,
-} from '@yourorg/ile-shared-types';
+} from '@ile-hub/shared-types';
 import { randomUUID } from 'node:crypto';
 import { App } from 'supertest/types';
 import {
