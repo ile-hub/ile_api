@@ -70,7 +70,7 @@ Render's outbound network is IPv4-only, and Supabase's direct host
 string, in **session mode** on port **5432**:
 
 ```
-postgresql://app_user.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require
+postgresql://app_user.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require&sslrootcert=./certs/supabase-ca.crt
 ```
 
 - The username is `app_user.<project-ref>`. The pooler uses the suffix to
@@ -80,13 +80,17 @@ postgresql://app_user.<project-ref>:<password>@aws-0-<region>.pooler.supabase.co
   gives each pooled client a real Postgres session.
 - If the password contains `@ : / ? #`, percent-encode it.
 - **SSL:** in this `pg` version, `sslmode=require` means full certificate
-  verification. Supabase certificates chain to Supabase's own root CA. If
-  the deploy logs show `self-signed certificate in certificate chain`:
-  1. Download the CA certificate from Supabase: Project Settings →
-     Database → SSL Configuration.
-  2. Commit it as `certs/supabase-ca.crt`. It's a public certificate, not a
-     secret.
-  3. Append `&sslrootcert=./certs/supabase-ca.crt` to `DATABASE_URL`.
+  verification, including the hostname. Supabase's certificates chain to
+  its own root CA, "Supabase Root 2021 CA", which Node doesn't trust by
+  default. Without the CA file the connection fails with
+  `SELF_SIGNED_CERT_IN_CHAIN`. The CA is committed at
+  `certs/supabase-ca.crt`; it's a public certificate, valid until 2031-04-26.
+  `sslrootcert=./certs/supabase-ca.crt` points `pg` at it. The path is
+  relative to the working directory, which is the repo root on Render.
+  SHA-256 fingerprint:
+  `80:70:25:AD:50:D4:ED:21:9D:2C:9C:7D:29:9C:00:4F:82:4E:B0:0C:F7:F6:5A:FE:F6:07:D0:7B:72:E6:CA:FA`.
+  It matches both Supabase's download (dashboard → Project Settings →
+  Database → SSL Configuration) and the root the pooler presents.
 
   Don't switch to `sslmode=no-verify`: that turns certificate checking off.
 - Startup logs a `pg` "SECURITY WARNING" about SSL mode aliases. It's

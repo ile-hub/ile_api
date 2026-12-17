@@ -11,7 +11,7 @@ services:
     name: ile-api
     runtime: node
     plan: free # sleeps after ~15 min idle; use starter for a live demo
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm run start:prod
     healthCheckPath: /health
     autoDeploy: false
@@ -23,7 +23,7 @@ services:
       - key: REQUIRE_VERIFICATION
         value: "false"
       # Supavisor pooler, session mode, as app_user (never postgres):
-      # postgresql://app_user.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require
+      # postgresql://app_user.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require&sslrootcert=./certs/supabase-ca.crt
       - key: DATABASE_URL
         sync: false
       # https://<project-ref>.supabase.co
