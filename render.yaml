@@ -11,7 +11,7 @@ services:
     name: ile-api
     runtime: node
     plan: free # sleeps after ~15 min idle; use starter for a live demo
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm run start:prod
     healthCheckPath: /health
     autoDeploy: false
